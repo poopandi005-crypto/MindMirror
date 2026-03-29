@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Personality Quiz | Result</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+
+<body>
+  <main class="page">
+    <div class="shell shell--narrow">
+
+      <!-- HEADER -->
+      <header class="brand brand--center" aria-label="Result">
+        <div class="logo" aria-hidden="true"></div>
+
+        <div class="text-center">
+          <h1>Your Result</h1>
+
+          <!-- Greeting -->
+          <p class="result-lead" id="resultGreeting">
+            Loading...
+          </p>
+
+          <!-- Advice Box (separate, clean) -->
+          <div id="resultAdvice" class="advice-box"></div>
+        </div>
+      </header>
+
+      <!-- RESULT CARD -->
+      <section class="card card--result">
+        <div class="card-inner result result--centered">
+
+          <!-- Title -->
+          <p class="result-big-title" id="resultTitle">-</p>
+
+          <!-- Description -->
+          <p id="resultDescription" class="result-desc result-desc--emphasis">
+            -
+          </p>
+
+          <!-- All types -->
+          <h2 class="result-subheading">All personality types</h2>
+          <div id="allTypeDescriptions" class="type-list"></div>
+
+          <!-- Button -->
+          <div class="actions actions--center">
+            <button id="restartBtn" class="btn btn-primary" type="button">
+              Restart Quiz
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- SCRIPT SHOULD BE AT BOTTOM -->
+  <script src="script.js"></script>
+</body>
+</html>

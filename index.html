@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Personality Quiz | Start</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+     <main class="page">
+      <div class="shell">
+        <header class="brand">
+
+          <div class="logo">VP</div>
+        
+          <div class="header-text">
+            <div class="main-title">Personality Quiz</div>
+            <p class="subtitle">Enter your details to begin.</p>
+          </div>
+        </header>
+        <section class="card" aria-label="User details">
+          <div class="card-inner grid-2">
+            <div>
+              <h2 class="title">Let’s get to know you</h2>
+              <p class="subtitle">
+                This quiz takes about 2 minutes. Your info is saved on this device
+                only (localStorage).
+              </p>
+
+              <div class="badge" aria-hidden="true">
+                20 questions • progress bar • smooth transitions
+              </div>
+            </div>
+
+            <!--
+              Fix: prevent real form GET/POST submit (which reloads index.html with ?query).
+              onsubmit calls startQuiz() after preventDefault — same as Start Quiz butto -->
+            <form
+              id="userForm"
+              class="form"
+              novalidate
+              onsubmit="event.preventDefault(); startQuiz(); return false;"
+            >
+              <div id="formError" class="error" aria-hidden="true"></div>
+
+              <div class="field">
+                <label for="name">Name</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Your name"
+                  required
+                />
+              </div>
+
+              <div class="row">
+                <div class="field">
+                  <label for="age">Age</label>
+                  <input
+                    id="age"
+                    name="age"
+                    type="number"
+                    inputmode="numeric"
+                    min="1"
+                    max="120"
+                    placeholder="e.g., 21"
+                    required
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="work">Work</label>
+                  <input
+                    id="work"
+                    name="work"
+                    type="text"
+                    autocomplete="organization-title"
+                    placeholder="e.g., Student / Developer"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="actions">
+                <!--
+                  Fix: type="button" does NOT submit the form.
+                  startQuiz() still runs from onclick; Enter key uses form onsubmit.
+                -->
+                <button
+                  class="btn btn-primary"
+                  type="button"
+                  onclick="startQuiz();"
+                >
+                  Start Quiz
+                </button>
+                <button id="clearBtn" class="btn btn-ghost" type="button">
+                  Clear saved data
+                </button>
+              </div>
+
+              <p class="hint">
+                Tip: Use keyboard arrows/Tab to navigate options quickly on the quiz page.
+              </p>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- startQuiz() is defined in script.js and attached to window -->
+    <script src="./script.js"></script>
+  </body>
+</html>

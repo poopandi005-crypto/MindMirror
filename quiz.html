@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Personality Quiz | Questions</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <div class="shell">
+        <header class="brand" aria-label="Quiz page">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Personality Quiz</h1>
+            <p id="welcomeText">Answer all 20 questions.</p>
+          </div>
+        </header>
+
+        <section class="card">
+          <div class="card-inner">
+            <div class="progress">
+              <div class="progress-top">
+                <span id="progressText">Question 1/20</span>
+                <span id="progressPercent">5%</span>
+              </div>
+              <div class="bar">
+                <div id="progressFill" style="width: 5%"></div>
+              </div>
+            </div>
+                        <!-- Question + options: IDs must match script.js (showQuestion) -->
+            <div id="quizArea" class="question fade quiz-center">
+              <div id="question" class="q-text" role="heading" aria-level="2"></div>
+              <div id="options" class="options-list"></div>
+            </div>
+
+            <div class="actions">
+              <button id="backToStartBtn" class="btn btn-ghost" type="button">
+                Back to Start
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
